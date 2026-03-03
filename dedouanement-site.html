@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculateur de Dédouanement - Algérie</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+        }
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Calculateur de Dédouanement</h2>
+
+    <label>Prix du véhicule (€)</label>
+    <input type="number" id="prix">
+
+    <label>Transport (€)</label>
+    <input type="number" id="transport">
+
+    <label>Assurance (€)</label>
+    <input type="number" id="assurance">
+
+    <button onclick="calculer()">Calculer</button>
+
+    <h3 id="resultat"></h3>
+</div>
+
+<script>
+function calculer() {
+    let prix = parseFloat(document.getElementById("prix").value) || 0;
+    let transport = parseFloat(document.getElementById("transport").value) || 0;
+    let assurance = parseFloat(document.getElementById("assurance").value) || 0;
+
+    let base = prix + transport + assurance;
+
+    let droitDouane = base * 0.30; // Exemple 30%
+    let tva = (base + droitDouane) * 0.19; // Exemple 19%
+
+    let total = base + droitDouane + tva;
+
+    document.getElementById("resultat").innerHTML =
+        "Total estimé : " + total.toFixed(2) + " €";
+}
+</script>
+
+</body>
+</html>
